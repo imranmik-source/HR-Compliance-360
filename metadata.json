@@ -1,0 +1,6 @@
+{
+  "name": "Compliance360 HR",
+  "description": "HR Statutory Compliance Audit Platform for managing projects, subcontractors, reconciliations, and audits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

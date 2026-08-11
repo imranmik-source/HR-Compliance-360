@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 0. Connection Test Route
+    match /test/{docId} {
+      allow read, write: if true;
+    }
+
+    // 1. Projects Collection
+    match /projects/{projectId} {
+      allow read, write: if true;
+    }
+
+    // 2. Contractors Collection
+    match /contractors/{contractorId} {
+      allow read, write: if true;
+    }
+
+    // 3. Compliance Records Collection
+    match /complianceRecords/{recordId} {
+      allow read, write: if true;
+    }
+
+    // 4. Arbitration Cases Collection
+    match /arbitrationCases/{caseId} {
+      allow read, write: if true;
+    }
+
+    // 5. Audit Logs Collection
+    match /auditLogs/{logId} {
+      allow read, write: if true;
+    }
+
+    // 6. Users Collection
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+  }
+}
+

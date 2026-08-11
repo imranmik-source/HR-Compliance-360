@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A statutory construction or corporate project profile",
+      "type": "object",
+      "properties": {
+        "projectCode": { "type": "string", "description": "Unique project identifier" },
+        "projectName": { "type": "string", "description": "Descriptive name of the project" },
+        "projectDetails": { "type": "string", "description": "Scope of work and descriptions" },
+        "projectAddress": { "type": "string", "description": "Physical site address" },
+        "geoLocation": { "type": "string", "description": "Latitude and longitude coordinates comma-separated" },
+        "state": { "type": "string", "description": "Indian state where the site is located" },
+        "district": { "type": "string", "description": "District coordinates" },
+        "latitude": { "type": "number", "description": "Geographical latitude" },
+        "longitude": { "type": "number", "description": "Geographical longitude" },
+        "principalEmployer": { "type": "string", "description": "Government or corporate primary employer" },
+        "primaryContractor": { "type": "string", "description": "General contractor in charge" },
+        "projectManager": { "type": "string", "description": "Assigned PM contact" },
+        "projectStartDate": { "type": "string", "description": "Scheduled start date (YYYY-MM-DD)" },
+        "projectEndDate": { "type": "string", "description": "Target completion date (YYYY-MM-DD)" },
+        "centralState": { "type": "string", "enum": ["Central", "State"], "description": "Jurisdiction type" },
+        "status": { "type": "string", "enum": ["Active", "Completed", "Pending", "Suspended"], "description": "Project life cycle state" },
+        "attachments": { "type": "array", "description": "List of supporting files" },
+        "category": { "type": "string", "description": "Optional category" },
+        "areaCode": { "type": "string", "description": "Optional minimum wage zone" }
+      },
+      "required": ["projectCode", "projectName", "principalEmployer", "primaryContractor", "status"]
+    },
+    "SubContractor": {
+      "title": "SubContractor",
+      "description": "Contractor or subcontractor deployed on projects",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "projectName": { "type": "string" },
+        "owner": { "type": "string" },
+        "workersCount": { "type": "number" },
+        "epfRegistered": { "type": "boolean" },
+        "esicRegistered": { "type": "boolean" },
+        "complianceRate": { "type": "number" },
+        "status": { "type": "string", "enum": ["Active", "Blacklisted", "Pending"] },
+        "pan": { "type": "string" },
+        "gst": { "type": "string" },
+        "address": { "type": "string" },
+        "mobile": { "type": "string" },
+        "email": { "type": "string" },
+        "scope": { "type": "string" },
+        "nmr": { "type": "string" },
+        "unitRate": { "type": "number" },
+        "departmental": { "type": "string", "enum": ["Yes", "No"] },
+        "epfApplicable": { "type": "boolean" },
+        "esicApplicable": { "type": "boolean" },
+        "minWagesApplicable": { "type": "boolean" },
+        "paymentOfWagesApplicable": { "type": "boolean" },
+        "bocwApplicable": { "type": "boolean" },
+        "clraApplicable": { "type": "boolean" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "documents": { "type": "array" }
+      },
+      "required": ["code", "name", "projectName", "owner", "status"]
+    },
+    "ComplianceRecord": {
+      "title": "ComplianceRecord",
+      "description": "Monthly EPF, ESIC, and Wage compliance scores for contractors",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectName": { "type": "string" },
+        "contractorName": { "type": "string" },
+        "month": { "type": "string" },
+        "year": { "type": "string" },
+        "epfCompliance": { "type": "number" },
+        "esicCompliance": { "type": "number" },
+        "wageCompliance": { "type": "number" },
+        "recoveryAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Compliant", "Partial", "Non-Compliant"] }
+      },
+      "required": ["id", "projectName", "contractorName", "month", "year", "status"]
+    },
+    "ArbitrationCase": {
+      "title": "ArbitrationCase",
+      "description": "Labor disputes and arbitration board claims",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "caseNumber": { "type": "string" },
+        "projectName": { "type": "string" },
+        "contractorName": { "type": "string" },
+        "claimant": { "type": "string" },
+        "respondent": { "type": "string" },
+        "authority": { "type": "string" },
+        "subject": { "type": "string" },
+        "claimAmount": { "type": "number" },
+        "registrationDate": { "type": "string" },
+        "hearingDate": { "type": "string" },
+        "facts": { "type": "string" },
+        "documents": { "type": "array" },
+        "status": { "type": "string", "enum": ["Pending", "In Progress", "Settled", "Dismissed"] },
+        "closedDate": { "type": "string" },
+        "settlementAmount": { "type": "number" },
+        "paidBy": { "type": "string", "enum": ["Contractor", "Principal Employer", "Sub Contractor"] }
+      },
+      "required": ["id", "caseNumber", "projectName", "claimant", "respondent", "status"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Security audit logs for user activities",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user": { "type": "string" },
+        "role": { "type": "string" },
+        "action": { "type": "string" },
+        "module": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "status": { "type": "string", "enum": ["Success", "Failed"] },
+        "ipAddress": { "type": "string" },
+        "browser": { "type": "string" },
+        "beforeValue": { "type": "string" },
+        "afterValue": { "type": "string" }
+      },
+      "required": ["id", "user", "role", "action", "module", "timestamp", "status"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Registered platform user profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] }
+      },
+      "required": ["id", "name", "email", "role", "status"]
+    }
+  },
+  "firestore": {
+    "projects": {
+      "schema": "Project",
+      "description": "Active and historical corporate construction projects"
+    },
+    "contractors": {
+      "schema": "SubContractor",
+      "description": "Registered general and sub-contractors deployed on sites"
+    },
+    "complianceRecords": {
+      "schema": "ComplianceRecord",
+      "description": "Periodic statutory reconciliation audits"
+    },
+    "arbitrationCases": {
+      "schema": "ArbitrationCase",
+      "description": "Labor dispute arbitration court details"
+    },
+    "auditLogs": {
+      "schema": "AuditLog",
+      "description": "Platform audit trailing for compliance accountability"
+    },
+    "users": {
+      "schema": "UserAccount",
+      "description": "System access accounts and corporate roles"
+    }
+  }
+}

@@ -1,0 +1,446 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* COMPLIANCE360 HR THEME UTILITIES                                          */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  --app-blue-primary: #0284c7;
+  --app-blue-hover: #0369a1;
+  --app-navy-bg: #0f172a;
+}
+
+/* -------------------------------------------------------------------------- */
+/* GLOBAL LIGHT/DARK THEME UTILITY OVERRIDES                                 */
+/* -------------------------------------------------------------------------- */
+
+/* Light Theme overrides for the workspace */
+.theme-light {
+  background-color: #f8fafc !important; /* bg-slate-50 */
+  color: #0f172a !important; /* text-slate-900 */
+}
+
+/* Main background containers */
+.theme-light .bg-slate-950 {
+  background-color: #f1f5f9 !important; /* bg-slate-100 */
+}
+
+.theme-light .bg-slate-900 {
+  background-color: #ffffff !important; /* solid white card panels */
+  border-color: #e2e8f0 !important;
+}
+
+/* Semi-transparencies */
+.theme-light .bg-slate-900\/40,
+.theme-light .bg-slate-900\/50,
+.theme-light .bg-slate-900\/60,
+.theme-light .bg-slate-900\/80 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.theme-light .bg-slate-950\/40,
+.theme-light .bg-slate-950\/50 {
+  background-color: rgba(241, 245, 249, 0.6) !important;
+}
+
+.theme-light .bg-slate-850 {
+  background-color: #f1f5f9 !important;
+}
+
+.theme-light .bg-slate-800 {
+  background-color: #e2e8f0 !important;
+}
+
+.theme-light .bg-slate-900\/20 {
+  background-color: rgba(226, 232, 240, 0.2) !important;
+}
+
+/* Keep Sidebar dark for professional corporate executive contrast */
+.theme-light aside,
+.theme-light .sidebar-container {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+.theme-light aside * {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.theme-light aside .text-slate-100,
+.theme-light aside .text-slate-200 {
+  color: #f1f5f9 !important;
+}
+
+.theme-light aside .text-slate-300,
+.theme-light aside .text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+/* Borders in the light theme */
+.theme-light .border-slate-800,
+.theme-light .border-slate-900,
+.theme-light .border-slate-800\/60,
+.theme-light .border-slate-800\/40 {
+  border-color: #cbd5e1 !important;
+}
+
+.theme-light .border-slate-700 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Text color changes */
+.theme-light .text-slate-100,
+.theme-light .text-slate-200 {
+  color: #0f172a !important;
+}
+
+.theme-light .text-slate-300,
+.theme-light .text-slate-400 {
+  color: #334155 !important;
+}
+
+.theme-light .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Hover background configurations */
+.theme-light .hover\:bg-slate-900:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.theme-light .hover\:bg-slate-850:hover {
+  background-color: #e2e8f0 !important;
+}
+
+.theme-light .hover\:bg-slate-800:hover {
+  background-color: #cbd5e1 !important;
+}
+
+/* Table elements */
+.theme-light table {
+  color: #0f172a !important;
+}
+
+.theme-light th {
+  color: #334155 !important;
+  background-color: #f8fafc !important;
+  border-bottom-color: #cbd5e1 !important;
+}
+
+.theme-light td {
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.theme-light tr:hover {
+  background-color: #f8fafc !important;
+}
+
+/* Inputs, textareas and select fields */
+.theme-light input,
+.theme-light select,
+.theme-light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.theme-light input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.theme-light input:focus,
+.theme-light select:focus,
+.theme-light textarea:focus {
+  border-color: #10b981 !important; /* emerald-500 accent focus */
+}
+
+/* Badges & nested indicators */
+.theme-light .text-emerald-400 {
+  color: #059669 !important; /* darken slightly for readability on white */
+}
+
+.theme-light .bg-emerald-500\/10 {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  color: #047857 !important;
+}
+
+.theme-light .text-amber-400 {
+  color: #d97706 !important;
+}
+
+.theme-light .bg-amber-500\/10 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  color: #b45309 !important;
+}
+
+.theme-light .text-rose-400 {
+  color: #dc2626 !important;
+}
+
+.theme-light .bg-rose-500\/10 {
+  background-color: rgba(244, 63, 94, 0.15) !important;
+  color: #be123c !important;
+}
+
+.theme-light .text-indigo-400 {
+  color: #4f46e5 !important;
+}
+
+.theme-light .bg-indigo-500\/10 {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+  color: #4338ca !important;
+}
+
+/* Scrollbars and auxiliary panels */
+.theme-light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.theme-light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+.theme-light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3D TACTILE BUTTONS & TABS SWITCHERS (3D FORMAT)                           */
+/* -------------------------------------------------------------------------- */
+
+/* Horizontal tabs 3D styling */
+.tab-3d {
+  position: relative;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Theme - Inactive 3D Tab */
+.theme-dark .tab-3d-inactive {
+  background-color: #0f172a !important; /* bg-slate-900 */
+  border: 1px solid #1e293b !important; /* border-slate-800 */
+  border-bottom: 3px solid #1e293b !important;
+  color: #94a3b8 !important;
+  transform: translateY(0);
+}
+
+/* Dark Theme - Hover Inactive 3D Tab */
+.theme-dark .tab-3d-inactive:hover {
+  background-color: #1e293b !important;
+  border-bottom: 4px solid #334155 !important;
+  transform: translateY(-1px);
+  color: #e2e8f0 !important;
+}
+
+/* Dark Theme - Active 3D Tab */
+.theme-dark .tab-3d-active {
+  background-color: rgba(16, 185, 129, 0.08) !important;
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+  border-bottom: 4px solid #059669 !important; /* solid deep emerald ridge */
+  color: #34d399 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.15);
+}
+
+/* Light Theme - Inactive 3D Tab */
+.theme-light .tab-3d-inactive {
+  background-color: #f1f5f9 !important; /* bg-slate-100 */
+  border: 1px solid #cbd5e1 !important; /* border-slate-300 */
+  border-bottom: 3px solid #cbd5e1 !important;
+  color: #475569 !important;
+  transform: translateY(0);
+}
+
+/* Light Theme - Hover Inactive 3D Tab */
+.theme-light .tab-3d-inactive:hover {
+  background-color: #e2e8f0 !important;
+  border-bottom: 4px solid #94a3b8 !important;
+  transform: translateY(-1px);
+  color: #0f172a !important;
+}
+
+/* Light Theme - Active 3D Tab */
+.theme-light .tab-3d-active {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  border-bottom: 4px solid #047857 !important; /* solid deeper emerald ridge */
+  color: #047857 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.12);
+}
+
+/* Clicking/Active State (Physical Pressing Down Effect) */
+.tab-3d:active {
+  transform: translateY(1px) !important;
+  border-bottom-width: 1px !important;
+  box-shadow: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* VERTICAL SIDEBAR 3D TAB NAVIGATION                                        */
+/* -------------------------------------------------------------------------- */
+.sidebar-tab-3d {
+  position: relative;
+  transition: all 0.15s ease-in-out;
+}
+
+/* Inactive Sidebar button - Dark & Sleek */
+.sidebar-tab-3d-inactive {
+  color: #94a3b8 !important;
+  border-left: 2px solid transparent !important;
+  background-color: transparent !important;
+}
+
+.sidebar-tab-3d-inactive:hover {
+  background-color: rgba(30, 41, 59, 0.45) !important;
+  color: #f1f5f9 !important;
+  border-left: 3px solid #475569 !important;
+  transform: translateX(2px);
+}
+
+/* Active Sidebar button - 3D Pop Out Effect */
+.sidebar-tab-3d-active {
+  background-color: rgba(16, 185, 129, 0.08) !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  border-left: 4px solid #10b981 !important; /* Emerald left-ridge */
+  color: #34d399 !important;
+  font-weight: 600 !important;
+  transform: translateX(4px);
+  box-shadow: -3px 3px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Sidebar tab press down */
+.sidebar-tab-3d:active {
+  transform: translateX(1px) !important;
+  box-shadow: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* GLOBAL PRINT & EXPORT PDF STYLES                                           */
+/* -------------------------------------------------------------------------- */
+@media print {
+  /* Hide non-printable navigation, buttons, sidebars and headers */
+  header,
+  aside,
+  .no-print,
+  .d365-header-bg,
+  .d365-command-bar-dark,
+  .d365-command-bar-light,
+  .toast-container,
+  button.no-print,
+  div.no-print {
+    display: none !important;
+  }
+
+  /* Reset body and main layout for printer paper / PDF generation */
+  html,
+  body,
+  #root,
+  main {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+
+  main {
+    padding: 12px !important;
+  }
+
+  /* Ensure card elements, borders, tables print in clean black and white / light theme */
+  .bg-slate-950,
+  .bg-slate-900,
+  .bg-slate-900\/50,
+  .bg-slate-900\/60,
+  .bg-slate-900\/80,
+  .bg-slate-850,
+  .bg-slate-800 {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+  }
+
+  /* High contrast text */
+  p, span, h1, h2, h3, h4, h5, h6, td, th, div {
+    color: #0f172a !important;
+    text-shadow: none !important;
+  }
+
+  /* Format tables cleanly for PDF output */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-top: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  th {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+  }
+
+  td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+    color: #1e293b !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+  }
+
+  /* Prevent page breaks inside cards, memos and charts */
+  .printable-report,
+  .memo-sheet,
+  .card,
+  .break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Force clean white paper styling for printable reports & memos */
+  .printable-report,
+  .memo-sheet {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 24px !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+  }
+
+  /* Modal background overlay reset on print */
+  .fixed,
+  .backdrop-blur-sm {
+    position: static !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Inputs and selects print cleanly */
+  input, select, textarea {
+    border: 1px solid #94a3b8 !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
+
+
